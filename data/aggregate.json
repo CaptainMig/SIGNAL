@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-19T20:14:13.665Z",
+  "asOf": "2026-12-19T23:51:18.539Z",
   "windowHours": 24,
   "scored": 0,
-  "total": 784,
+  "total": 765,
   "meanIntegrity": null,
   "medianIntegrity": null,
   "meanIntegrityV2": null,
@@ -11,5 +11,5 @@
   "runs": 6,
   "methodology": "v2",
   "source": "ledger",
-  "computedAt": "2026-12-19T20:14:13.668Z"
+  "computedAt": "2026-12-19T23:51:18.542Z"
 }
