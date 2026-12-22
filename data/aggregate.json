@@ -1,15 +1,15 @@
 {
-  "asOf": "2026-12-22T11:27:35.203Z",
+  "asOf": "2026-12-22T19:12:42.693Z",
   "windowHours": 24,
-  "scored": 0,
-  "total": 654,
-  "meanIntegrity": null,
-  "medianIntegrity": null,
-  "meanIntegrityV2": null,
-  "medianIntegrityV2": null,
-  "scoredAny": 0,
+  "scored": 168,
+  "total": 664,
+  "meanIntegrity": 78.1,
+  "medianIntegrity": 83,
+  "meanIntegrityV2": 67.8,
+  "medianIntegrityV2": 74,
+  "scoredAny": 228,
   "runs": 4,
   "methodology": "v2",
   "source": "ledger",
-  "computedAt": "2026-12-22T11:27:35.205Z"
+  "computedAt": "2026-12-22T19:12:42.836Z"
 }
