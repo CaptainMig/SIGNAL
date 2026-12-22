@@ -14,7 +14,7 @@ test('parseCsv handles quotes, doubled quotes, CRLF, numbers and empties', () =>
 });
 
 test('ledger access serves only the allowed files; the current view is built, never a committed file', async () => {
-  assert.deepEqual(Object.keys(ALLOWED), ['latest', 'history', 'aggregate', 'stats', 'daily', 'validation-set', 'validation-agreement']);
+  assert.deepEqual(Object.keys(ALLOWED), ['latest', 'markets', 'history', 'aggregate', 'stats', 'daily', 'validation-set', 'validation-agreement']);
   assert.equal(ALLOWED.latest.built, true);
   assert.equal(ALLOWED.latest.file, 'pointer.json');
   assert.ok(!Object.values(ALLOWED).some((v) => /model-labels/.test(v.file)), 'the model labels are never served');

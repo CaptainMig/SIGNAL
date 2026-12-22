@@ -1,5 +1,5 @@
 // Signal v2 — static, read-only site. Loads the ledger at runtime and renders
-// one of five views. No model calls, no writes, no placeholder numbers: a
+// its views. No model calls, no writes, no placeholder numbers: a
 // panel whose data is not computed yet says so.
 import { DEFAULT_PACK, loadAll, loadValidationSet } from './data.js';
 import { esc, fmt } from './ui.js';
@@ -16,6 +16,7 @@ const ROUTES = [
   { path: '/', label: 'DECK', view: 'deck' },
   { path: '/headlines', label: 'HEADLINES', view: 'headlines' },
   { path: '/outlets', label: 'OUTLETS', view: 'outlets' },
+  { path: '/markets', label: 'MARKETS', view: 'markets' },
   { path: '/method', label: 'METHOD', view: 'method' },
 ];
 
@@ -137,11 +138,35 @@ function render() {
   const main = document.getElementById('main');
   const current = route();
   renderNav(current);
+  if (current.view === 'markets') {
+    // National study, independent of scanner loading and device pack selection.
+    document.getElementById('chips').hidden = true;
+    if (main.querySelector('[data-market-root]')) return;
+    main.innerHTML = '<div data-market-root><p class="mono muted">LOADING MARKET STUDY…</p></div>';
+    const root = main.firstElementChild;
+    Promise.all([
+      import('./markets.js'),
+      fetch('/api/data?file=markets').then(r => {
+        if (!r.ok) throw Error('Study unavailable');
+        return r.json();
+      })
+    ]).then(([view, study]) => {
+      if (root.isConnected) view.mountMarkets(root, study);
+    }).catch(() => {
+      root.innerHTML = '<p class="mono muted">MARKET STUDY UNAVAILABLE · <a href="/markets">Retry</a></p>';
+    });
+    window.scrollTo({ top: 0 });
+    return;
+  }
+  document.getElementById('chips').hidden = false;
   if (state.error) {
     main.innerHTML = `<div class="error-box">LEDGER UNAVAILABLE · ${esc(state.error)}</div>`;
     return;
   }
-  if (!state.data) return;
+  if (!state.data) {
+    main.innerHTML = '<p class="mono muted loading">LOADING LEDGER…</p>';
+    return;
+  }
   renderChips(state.data);
   renderBuild(state.data.meta);
   const packLabel = state.data.meta?.packs?.find((p) => p.key === state.pack)?.label;
@@ -210,6 +235,7 @@ window.addEventListener('popstate', render);
 const dock = document.getElementById('tv-dock');
 if (dock) mountTv(dock).subscribe(reflectTv);
 
+if (route().view === 'markets') render();
 loadAll(state.pack)
   .then((data) => {
     // An unknown pack in the URL or storage falls back to national.
