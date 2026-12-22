@@ -159,7 +159,7 @@ test('the current view is assembled from pointer.json, the latest scan and the s
   assert.deepEqual((await buildLatestView({ env, fetch, pack: 'nope' })).status, 404);
 });
 
-test('a pack with no prior runs: its first run appears on the next request, nothing cached in between (DEFECTS.md v2-50)', async () => {
+test('a pack with no prior runs: its first run appears on the next request, nothing cached in between (DEFECTS.md v2-50)', async (t) => {
   const { buildLatestView, readDataPath } = await import('../api/_ledger.js');
   const files = {
     'pointer.json': JSON.stringify({ latest: { id: '2026-11-24T00', startedAt: '2026-11-24T00:00:00Z', file: 'scans/2026-11-24/00.json' }, runs: { '2026-11-24T00': 'scans/2026-11-24/00.json' } }),
@@ -188,8 +188,13 @@ test('a pack with no prior runs: its first run appears on the next request, noth
   assert.deepEqual([v.pack, v.rows.length, v.summary.n, !!v.metros, v.unresolvedCarried], ['regional', 105, 'reg', true, 0]);
   const natAfter = JSON.parse((await buildLatestView({ env, fetch, pack: 'national' })).body);
   assert.deepEqual(natAfter.rows.map((r) => r.id), ['a'], 'the carried national row resolves from the shared scan file');
-  // Local reads name the path that failed too.
-  const missing = await readDataPath('packs/regional/latest.json', { env: { SIGNAL_DATA_LOCAL: '1', SIGNAL_DATA_DIR: 'data' } });
+  // Test a missing local file independently of the checked-out ledger (v2-51).
+  const { mkdtemp, rmdir } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const empty = await mkdtemp(join(tmpdir(), 'signal-empty-'));
+  t.after(() => rmdir(empty));
+  const missing = await readDataPath('packs/regional/latest.json', { env: { SIGNAL_DATA_LOCAL: '1', SIGNAL_DATA_DIR: empty } });
   assert.deepEqual([missing.ok, missing.status, missing.reason], [false, 404, 'data/packs/regional/latest.json: not found on disk']);
 });
 
