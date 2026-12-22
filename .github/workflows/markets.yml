@@ -1,0 +1,35 @@
+name: Signal Markets
+on:
+  schedule:
+    - cron: '43 10 * * 2-6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: signal-markets
+  cancel-in-progress: false
+
+jobs:
+  pair:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Match completed SPY sessions with archived scores
+        env:
+          MARKETS_TWELVE_DATA_KEY: ${{ secrets.MARKETS_TWELVE_DATA_KEY }}
+        run: node scripts/markets.js
+      - name: Publish only the derived study
+        run: |
+          git add -- data/markets.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'markets: refresh completed sessions'
+          git pull --rebase origin main
+          git push origin HEAD:main

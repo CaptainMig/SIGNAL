@@ -21,6 +21,7 @@ export const ALLOWED = {
   // Built on demand from pointer.json and the scan files it names; never a
   // committed file (docs/schema-brief.md §4).
   latest: { file: 'pointer.json', type: 'application/json; charset=utf-8', built: true },
+  markets: { file: 'markets.json', type: 'application/json; charset=utf-8' },
   history: { file: 'history.csv', type: 'text/csv; charset=utf-8' },
   aggregate: { file: 'aggregate.json', type: 'application/json; charset=utf-8' },
   stats: { file: 'stats.csv', type: 'text/csv; charset=utf-8' },
@@ -47,7 +48,7 @@ export function packPath(key, pack) {
   const entry = ALLOWED[key];
   if (!entry) return null;
   const p = pack || DEFAULT_PACK;
-  if (!PACK_KEYS.includes(p)) return null;
+  if (!PACK_KEYS.includes(p) || (key === 'markets' && p !== DEFAULT_PACK)) return null;
   if (p === DEFAULT_PACK || key.startsWith('validation')) return entry.file;
   return `packs/${p}/${entry.file}`;
 }
