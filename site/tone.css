@@ -1,0 +1,280 @@
+/* Keep controls and typography local to the deck's tone panel. */
+#tone-map {
+  container: tone / inline-size;
+  flex: 1 1 100%;
+  min-width: 0;
+  width:100%;
+  font: 15px/1.4 var(--sans);
+  --paper:#161512;
+  --lit:#201f1b;
+  --rule:#393730;
+  --faint:#2a2924;
+  --dim:#b2afa6;
+  --accent:#80cfcd;
+}
+@media (max-width:639px) {
+  details#tone .section-body { padding: 0 8px 14px; }
+  #tone-map { flex: none; }
+  details#tone .section-body .panel { flex: none; }
+}
+
+#tone-map button, #tone-map input, #tone-map select {font:inherit;color:inherit;accent-color:var(--accent)}
+#tone-map button, #tone-map select {cursor:pointer}
+#tone-map button {border:0;background:none;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap}
+#tone-map button:hover:not(:disabled) {color:var(--accent)}
+#tone-map button:disabled {cursor:default;opacity:.35}
+#tone-map input:focus-visible, #tone-map button:focus-visible, #tone-map select:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#tone-map button svg, #tone-map .icon {width:18px;height:18px;flex:none}
+#tone-map [hidden] {display:none!important}
+#tone-map .title, #tone-map h2, #tone-map h3, #tone-map p {margin:0}
+#tone-map .tone-title, #tone-map .modes, #tone-map .timebar, #tone-map .key, #tone-map .topline, #tone-map .meta, #tone-map .source, #tone-map .lgroup, #tone-map .timeline, #tone-map .step, #tone-map .group, #tone-map .sectionhead {display:flex;align-items:center}
+#tone-map .tone-title, #tone-map .sectionhead, #tone-map .topline, #tone-map .meta, #tone-map .source, #tone-map .step {justify-content:space-between}
+#tone-map .kicker, #tone-map .source, #tone-map .tone-axis, #tone-map .subtle {font:12px var(--mono);color:var(--dim)}
+#tone-map .kicker, #tone-map .tone-axis {text-transform:uppercase;letter-spacing:1.3px;font-size:11px}
+#tone-map .lgroup {gap:16px}
+#tone-map #tone-help {color:var(--dim);border-radius:6px;padding:5px}
+#tone-map #tone-help:hover, #tone-map .square:hover, #tone-map .close:hover, #tone-map .ghost:hover {background:var(--faint)}
+#tone-map .tone-title {padding:0 0 16px;gap:14px}
+#tone-map .title {font:400 clamp(32px,3.3vw,43px)/1.09 var(--display);letter-spacing:-1.8px}
+#tone-map .modes, #tone-map .switch {padding:4px;background:#13120f;border:1px solid var(--rule);border-radius:9px;display:flex;gap:3px}
+#tone-map .modes button, #tone-map .switch button {font-size:14px;color:var(--dim);padding:0 18px;height:37px;border-radius:5px}
+#tone-map .modes button[aria-pressed=true], #tone-map .switch button[aria-pressed=true], #tone-map #tone-compare[aria-pressed=true] {background:#263835;color:#a1e3df;box-shadow:inset 0 0 0 1px #3c615c}
+#tone-map .tone-layout {display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,28cqw,400px);grid-template-areas:'map side' 'time side';gap:0 18px;--height:clamp(540px,calc(100dvh - 260px),725px);--time:92px}
+#tone-map .map, #tone-map aside, #tone-map .timebar {border:1px solid var(--rule);background:var(--paper);min-width:0}
+#tone-map .map {grid-area:map;border-radius:12px 12px 0 0;border-bottom:0;height:calc(var(--height) - var(--time));display:flex;flex-direction:column}
+#tone-map .topline {padding:16px 23px 0;min-height:55px;gap:10px}
+#tone-map .topline h2 {font:700 19px var(--sans);letter-spacing:-.35px}
+#tone-map .meta {gap:11px;font-size:14px;color:var(--dim)}
+#tone-map .meta i {width:3px;height:3px;background:#757168;border-radius:50%}
+#tone-map .key {gap:8px;color:var(--dim);font:12px var(--mono)}
+#tone-map .key span {display:flex;align-items:center;gap:5px}
+#tone-map .key i {border-radius:50%;border:1px solid #aaa69d;display:block;background:#e8e4dc10}
+#tone-map .key span:nth-child(1) i {width:10px;height:10px}
+#tone-map .key span:nth-child(2) i {width:16px;height:16px}
+#tone-map .key span:nth-child(3) i {width:23px;height:23px}
+#tone-map #tone-field {position:relative;min-height:0;flex:1;margin:0 13px 0 8px}
+#tone-map #tone-plot {display:block;width:100%;height:100%;overflow:visible;touch-action:manipulation}
+#tone-map .tone-axis {fill:var(--dim);font-size:11px}
+#tone-map .tick {fill:#a9a69f;font:11px var(--mono)}
+#tone-map .bub {cursor:pointer;outline:none}
+#tone-map .bub .ring {stroke:transparent;fill:none}
+#tone-map .bub:focus-visible .ring, #tone-map .bub:hover .ring, #tone-map .bub.chosen .ring {stroke:#fff8e9;stroke-width:1.6}
+#tone-map .bub text {font:700 12px var(--sans);fill:#131512;pointer-events:none}
+#tone-map .bub .ink {transition:opacity .13s}
+#tone-map .bub:hover .ink, #tone-map .bub:focus-visible .ink, #tone-map .bub.chosen .ink {opacity:1!important}
+#tone-map #tone-legend {position:absolute;top:8%;right:2%;background:var(--paper);padding:10px 12px}
+#tone-map #tone-legend .kicker {margin-bottom:8px;font-size:10px}
+#tone-map #tone-legend button {font-size:13px;color:#d3d0c8;display:flex;justify-content:flex-start;gap:10px;width:100%;height:26px}
+#tone-map #tone-legend button:hover, #tone-map #tone-legend button[aria-pressed=true] {color:white}
+#tone-map #tone-legend button[aria-pressed=true]::after {content:'×';margin-left:auto}
+#tone-map .swatch {display:inline-block;border-radius:50%;width:10px;height:10px;background:var(--c);flex:none}
+#tone-map #tone-tip {position:absolute;pointer-events:none;z-index:5;background:#2a2924;box-shadow:0 5px 18px #0007;border:1px solid #56534a;border-radius:7px;padding:10px 13px;font-size:13px;line-height:1.6}
+#tone-map #tone-tip strong {font-size:15px}
+#tone-map #tone-tip .subtle {display:block}
+#tone-map #tone-tip .swatch {margin-right:6px}
+#tone-map #tone-empty {position:absolute;top:39%;left:45%;transform:translate(-50%,-50%);padding:14px 18px;background:var(--paper);color:var(--dim);text-align:center;font-size:14px}
+#tone-map #tone-empty b {display:block;color:var(--text);margin-bottom:4px;font-size:16px}
+#tone-map .timebar {grid-area:time;height:var(--time);gap:16px;padding:12px 22px;border-radius:0 0 12px 12px;background:#191815}
+#tone-map .square, #tone-map .close {width:32px;height:32px;border-radius:5px;flex:none;color:var(--dim)}
+#tone-map #tone-play {background:#284240;border:1px solid #416968;color:var(--accent);border-radius:50%;width:36px;height:36px;flex:none}
+#tone-map #tone-play:hover {background:#325654}
+#tone-map .timeline {gap:3px;margin-left:-7px}
+#tone-map #tone-when {font-size:16px;font-weight:700;min-width:100px;text-align:center;letter-spacing:-.2px}
+#tone-map .range {position:relative;flex:1;height:56px;min-width:65px}
+#tone-map input[type=range] {position:absolute;left:0;top:5px;width:100%;height:28px;appearance:none;background:transparent;cursor:pointer;margin:0;z-index:1}
+#tone-map input[type=range]::-webkit-slider-thumb {appearance:none;height:15px;width:15px;background:#96dcd9;border:2px solid #132e2e;border-radius:50%;box-shadow:0 0 0 2px #70beba}
+#tone-map input[type=range]::-moz-range-thumb {height:11px;width:11px;background:#96dcd9;border:2px solid #132e2e;border-radius:50%;box-shadow:0 0 0 2px #70beba}
+#tone-map #tone-rail, #tone-map #tone-dates {position:absolute;left:7.5px;right:7.5px}
+#tone-map #tone-rail {top:18px;height:2px;background:#514e48}
+#tone-map #tone-rail b {display:block;height:100%;background:#62adad}
+#tone-map #tone-rail i {position:absolute;top:-3px;width:1px;height:8px;background:#88867c}
+#tone-map #tone-rail .passed {background:#72c3c2}
+#tone-map #tone-rail .gap {height:4px;top:-1px;background:#726d62}
+#tone-map #tone-dates {top:35px;height:18px}
+#tone-map #tone-dates button {position:absolute;transform:translateX(-50%);color:var(--dim);font:11px var(--mono)}
+#tone-map #tone-dates button:first-child {transform:translateX(-16%)}
+#tone-map #tone-dates button:last-child {transform:translateX(-80%)}
+#tone-map #tone-latest {color:var(--accent);font-size:14px;gap:4px;padding:6px}
+#tone-map #tone-latest:disabled {opacity:.58}
+#tone-map aside {grid-area:side;height:var(--height);display:flex;flex-direction:column;border-radius:12px;overflow:hidden}
+#tone-map #tone-panelTop {padding:18px 20px 15px;border-bottom:1px solid var(--rule)}
+#tone-map aside h2, #tone-map dialog h2 {font:400 25px var(--display);letter-spacing:-.8px}
+#tone-map .group {gap:10px}
+#tone-map #tone-count {font:13px var(--mono);color:var(--dim);border-radius:5px;background:#2c2b26;padding:2px 6px}
+#tone-map #tone-context {color:var(--dim);font-size:14px;margin-top:8px;line-height:1.4}
+#tone-map #tone-context .badges {display:flex;gap:5px 11px;flex-wrap:wrap;font-size:12px;margin-top:6px}
+#tone-map #tone-context .swatch, #tone-map .tag .swatch {width:7px;height:7px;margin-right:5px;vertical-align:1px}
+#tone-map #tone-searchbox {width:100%;padding:8px 10px;background:var(--ink);border:1px solid var(--rule);border-radius:6px;font-size:14px;margin:11px 0 0}
+#tone-map #tone-list {overflow:auto;scrollbar-width:thin;scrollbar-color:#504c43 transparent;flex:1;min-height:0;padding:0 20px;overscroll-behavior:contain}
+#tone-map article {padding:16px 0 17px;border-bottom:1px solid var(--rule)}
+#tone-map article:last-child {border:0}
+#tone-map article p {margin-top:6px;font-size:16px;line-height:1.36;letter-spacing:-.1px}
+#tone-map .source {font:13px var(--sans);gap:4px}
+#tone-map .source b {color:#bbb8ae}
+#tone-map .tag {font:11px var(--mono);color:var(--c);white-space:nowrap}
+#tone-map .notice {font-size:14px;color:var(--dim);padding:16px 0}
+#tone-map .notice b {display:block;color:var(--text);margin-bottom:4px}
+#tone-map #tone-note {padding:12px 19px;font-size:13px;color:var(--dim);background:var(--lit);border-top:1px solid var(--rule)}
+#tone-map footer {font-size:13px;color:var(--muted);padding:15px 0 20px;display:flex;gap:18px;justify-content:space-between}
+#tone-map footer span {display:flex;align-items:center;gap:7px}
+#tone-map footer svg {width:15px;height:15px}
+#tone-map .switch {padding:3px}
+#tone-map .switch button {font:12px var(--mono);height:28px;padding:0 11px}
+#tone-map select, #tone-map .ghost {border:1px solid #49473e;border-radius:6px;padding:6px 9px;background:#1b1a16;color:var(--text);font-size:14px;height:35px}
+#tone-map #tone-outlet {max-width:190px}
+#tone-map #tone-focusbar {display:flex;align-items:center;justify-content:space-between;gap:5px;padding:10px 23px 0}
+#tone-map #tone-detail {display:flex;flex-wrap:wrap;align-items:center;gap:3px 16px;padding-left:10px;border-left:2px solid var(--accent);font:13px var(--mono);color:#c4c1b9}
+#tone-map #tone-detail b {font:700 14px var(--sans);color:var(--text)}
+#tone-map #tone-detail small {font-size:12px;color:var(--accent)}
+#tone-map #tone-fit {height:30px;font-size:13px;flex:none}
+#tone-map #tone-fit[aria-pressed=true] {border-color:#426560;color:var(--accent);background:#22302d}
+#tone-map #tone-fit svg {width:15px}
+#tone-map #tone-chartKey {display:flex;align-items:center;gap:10px;font-size:13px}
+#tone-map .sample {display:inline-block;width:19px;border-bottom:2px solid var(--c)}
+#tone-map .sample.dash {border-bottom-style:dashed}
+#tone-map #tone-labels, #tone-map .step {display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;align-items:center;text-align:right;width:100%;gap:3px}
+#tone-map #tone-labels {padding:11px 20px;background:#1c1b17;color:var(--dim);font:11px var(--mono)}
+#tone-map .step {height:43px;color:#c9c6bd;border-bottom:1px solid var(--faint);font:13px var(--mono)}
+#tone-map #tone-labels span:first-child, #tone-map .step span:first-child {text-align:left}
+#tone-map .step.active, #tone-map .step:hover:not(:disabled) {color:#a2e3df;background:#263733;box-shadow:0 0 0 5px #263733}
+#tone-map .step:disabled {opacity:.6}
+#tone-map .step.pinned span:first-child::before {content:'• ';color:var(--accent)}
+#tone-map #tone-back {font-size:13px;color:var(--accent)}
+#tone-map dialog {width:min(510px,92%);border:1px solid #534f46;border-radius:14px;background:#1c1b17;color:var(--text);padding:24px;max-height:85dvh}
+#tone-map dialog::backdrop {background:#090807bd}
+#tone-map dialog p {font-size:15px;line-height:1.5;color:#cbc7be;margin-top:14px}
+#tone-map dialog b {color:var(--text)}
+#tone-map dialog summary {margin-top:16px;color:var(--accent);cursor:pointer}
+#tone-map dialog a {color:var(--accent)}
+
+@container tone (max-width:1150px){
+#tone-map .tone-layout {gap:0 12px;grid-template-columns:minmax(0,1fr) 305px}
+#tone-map .timebar {gap:8px;padding-inline:12px}
+#tone-map #tone-dates button:nth-child(2), #tone-map #tone-dates button:nth-child(4) {display:none}
+#tone-map #tone-panelTop {padding-inline:15px}
+#tone-map #tone-list {padding-inline:15px}
+#tone-map #tone-labels {padding-inline:15px}
+#tone-map .topline {padding-inline:16px}
+#tone-map .meta {font-size:13px;gap:7px}
+#tone-map .lgroup {gap:10px}
+#tone-map .modes button {padding:0 13px}
+#tone-map #tone-legend {right:2%;padding:7px}
+#tone-map #tone-legend .kicker {letter-spacing:.6px}}
+@container tone (max-width:940px){
+#tone-map .tone-layout {display:flex;flex-direction:column;--time:86px;--height:clamp(570px,78cqw,660px)}
+#tone-map .map, #tone-map aside, #tone-map .timebar {flex:none}
+#tone-map aside {margin-top:14px;height:470px}
+#tone-map #tone-legend {right:4%}
+#tone-map #tone-dates button:nth-child(n) {display:flex}
+#tone-map .tone-title {padding:0 0 15px}
+#tone-map article {padding:15px 0}
+#tone-map footer {display:block}
+#tone-map footer span {margin-bottom:5px}
+}
+@container tone (max-width:670px){
+#tone-map #tone-help {padding:6px 8px;font-size:13px}
+#tone-map .title {font-size:36px}
+#tone-map .tone-title {align-items:start;flex-direction:column;gap:15px;padding:15px 0}
+#tone-map .modes {width:100%;padding:3px;gap:0}
+#tone-map .modes button {flex:1;font-size:13px;gap:5px;height:36px;padding:0 4px}
+#tone-map .tone-layout {--time:103px}
+#tone-map .map {height:auto}
+#tone-map .topline {min-height:44px;padding:12px 12px 0;flex-wrap:wrap;gap:7px}
+#tone-map .topline h2 {font-size:16px}
+#tone-map .key {font-size:10px;gap:5px}
+#tone-map .key span {gap:3px}
+#tone-map .key span:nth-child(3) i {height:18px;width:18px}
+#tone-map .key span:nth-child(2) i {height:13px;width:13px}
+#tone-map .key span:nth-child(1) i {height:8px;width:8px}
+#tone-map .key .sizeword {display:none}
+#tone-map #tone-field {margin:0 4px;flex:none}
+#tone-map #tone-plot {height:clamp(310px,88cqw,405px)}
+#tone-map .tone-axis, #tone-map .tick {font-size:10px}
+#tone-map #tone-legend {position:static;display:flex;flex-wrap:wrap;gap:0 12px;padding:0 10px 12px;justify-content:center}
+#tone-map #tone-legend button {font-size:12px;height:25px;gap:5px;width:auto}
+#tone-map #tone-legend .kicker {display:none}
+#tone-map #tone-legend button[aria-pressed=true]::after {display:none}
+#tone-map #tone-focusbar {padding:9px 12px 0}
+#tone-map #tone-detail {font-size:11px;gap:2px 8px;padding-left:6px}
+#tone-map #tone-detail b {font-size:13px}
+#tone-map #tone-detail small {font-size:11px}
+#tone-map #tone-fit {font-size:12px;padding:5px 7px}
+#tone-map #tone-size .sizeword {display:none}
+#tone-map #tone-empty {top:60%;left:50%;width:70%}
+#tone-map .timebar {display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:36px 1fr;gap:0;padding:9px 12px 0}
+#tone-map #tone-latest {grid-column:3;grid-row:1;justify-self:end}
+#tone-map #tone-play {width:32px;height:32px}
+#tone-map .timeline {justify-self:center;margin:0;gap:10px}
+#tone-map .range {grid-column:1/-1;width:96%;margin:auto}
+#tone-map #tone-dates button {font-size:10px}
+#tone-map aside {margin-top:12px;height:460px}
+#tone-map #tone-panelTop {padding:14px}
+#tone-map aside h2 {font-size:23px}
+#tone-map article p {font-size:16px}
+#tone-map #tone-outlet {width:135px;padding:5px}
+#tone-map .switch button {padding:0 7px;height:26px;font-size:11px}
+#tone-map #tone-compare {font-size:12px;padding:5px 7px}
+#tone-map #tone-chartKey {font-size:12px;gap:6px}
+#tone-map #tone-chartKey .sample {width:14px}
+#tone-map #tone-field .bub text {font-size:10px}
+}
+@container tone (max-width:400px){
+#tone-map #tone-outlet {width:118px}
+#tone-map .switch button {padding:0 5px}
+#tone-map .topline {padding-inline:9px}
+#tone-map .lgroup {gap:6px}
+#tone-map #tone-chartKey {font-size:11px}
+#tone-map .meta {font-size:12px}
+#tone-map .topline h2 {font-size:15px}
+#tone-map .modes button {font-size:12px}
+#tone-map .key {gap:3px}}
+@media(prefers-reduced-motion:reduce){
+#tone-map * {transition:none!important}}
+@container tone (max-width:1090px){
+#tone-map #tone-legend {right:0;padding:6px}
+#tone-map #tone-legend .kicker {font-size:9px;letter-spacing:.3px}
+#tone-map #tone-legend button {font-size:12px;height:24px}
+}
+@container tone (max-width:365px){
+#tone-map .key {display:none}
+#tone-map .modes button svg {width:14px}
+#tone-map .modes button {gap:3px}
+#tone-map .topline {gap:4px}
+#tone-map #tone-outlet {width:108px}
+#tone-map #tone-compare {font-size:11px;padding:3px 5px}
+#tone-map .switch button {font-size:10px;padding:0 4px}
+#tone-map #tone-dates button:nth-child(2), #tone-map #tone-dates button:nth-child(4) {display:none}}
+#tone-map #tone-star {font-size:21px;margin-inline:-11px}
+#tone-map #tone-star[aria-pressed=true] {color:var(--gold)}
+#tone-map article a {text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+#tone-map #tone-heading {overflow-wrap:anywhere}
+#tone-map #tone-list article {overflow-wrap:anywhere}
+#tone-map #tone-legend {max-width:145px}
+@container tone (max-width:670px){
+#tone-map #tone-star {margin-inline:-6px}
+#tone-map #tone-legend {max-width:none}
+#tone-map #tone-outlet {width:min(135px,35cqw)}
+#tone-map .tone-title {padding-top:0}
+#tone-map #tone-searchbox {font-size:16px}
+}
+@container tone (max-width:385px){
+#tone-map #tone-window {margin-left:auto}
+#tone-map #tone-outlet {width:min(114px,34cqw)}
+#tone-map #tone-trailinfo {gap:6px}
+#tone-map #tone-star {margin-inline:-5px;width:25px}
+#tone-map #tone-compare {gap:3px}
+#tone-map #tone-compare .sample {display:none}
+#tone-map .group {gap:6px}
+#tone-map .modes button {padding:0 2px}
+#tone-map #tone-dates button:nth-child(2), #tone-map #tone-dates button:nth-child(4) {display:none}
+}
+@container tone (max-width:305px){
+#tone-map .modes button svg {display:none}
+#tone-map #tone-trailinfo {width:100%}
+#tone-map #tone-outlet {width:58%}
+#tone-map #tone-window {margin:0 auto}
+#tone-map .timebar {padding-inline:6px}
+#tone-map .timeline {gap:2px}
+#tone-map #tone-latest {font-size:12px;padding:2px}
+#tone-map .key {display:none}
+}
