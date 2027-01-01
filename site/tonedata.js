@@ -52,7 +52,7 @@ export function dotRadius(count, { min = 3, max = 14 } = {}) {
 // Headlines for a tapped grid point, resolved from the day's titles or the
 // current view's rows; unknown ids are counted, never invented.
 export function pointHeadlines(cell, titles, latestRows) {
-  const byId = new Map((latestRows || []).map((r) => [r.id, r]));
+  const byId = latestRows instanceof Map ? latestRows : new Map((latestRows || []).map((r) => [r.id, r]));
   const out = [];
   let unknown = 0;
   for (const id of cell.ids || []) {
@@ -62,4 +62,30 @@ export function pointHeadlines(cell, titles, latestRows) {
     else unknown++;
   }
   return { items: out, unknown, more: Math.max(0, (cell.n || 0) - (cell.ids || []).length) };
+}
+
+// Always open with a clean grid, even if this device has saved outlets.
+// A day with no scores remains reachable on the historical slider.
+export function initialToneState(days, eligible, starred = new Set()) {
+  const latest = days.map((day) => day.n > 0).lastIndexOf(true);
+  const favorite = eligible.find(({ outlet }) => starred.has(outlet));
+  return {
+    i: latest < 0 ? Math.max(0, days.length - 1) : latest,
+    mode: 'dots',
+    len: 7,
+    outlet: (favorite || eligible[0])?.outlet ?? null,
+    compare: false,
+    fit: true,
+    cell: null,
+    filter: null,
+    hover: null,
+    pin: null,
+    peek: null,
+  };
+}
+
+// Check both the filtered series and the source dates. A missed scan day
+// must break a line even if the file does not include an empty record.
+export function isConsecutive(days, from, to) {
+  return to === from + 1 && Date.parse(days[to]?.day) - Date.parse(days[from]?.day) === 86400000;
 }
